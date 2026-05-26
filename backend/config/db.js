@@ -6,7 +6,7 @@ let mongoServer;
 const connectDB = async () => {
   try {
     const uri = process.env.MONGO_URI;
-    if (uri && uri !== 'mongodb://localhost:27017/iraha_boutique') {
+    if (uri && !uri.includes('localhost:27017')) {
       const conn = await mongoose.connect(uri);
       console.log(`MongoDB Connected: ${conn.connection.host}`);
       return;
